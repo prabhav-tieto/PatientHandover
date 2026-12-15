@@ -1,6 +1,9 @@
 
 using Microsoft.EntityFrameworkCore;
 using PatientHandover.Infrastructure.Persistence;
+using PatientHandover.Application.Interfaces;
+using PatientHandover.Application.Features.Patients;
+using PatientHandover.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +14,10 @@ builder.Services.AddDbContext<PatientHandoverDbContext>(options =>
     ));
 
 builder.Services.AddControllers();
+builder.Services.AddScoped<IPatientRepository, PatientRepository>();
+
+builder.Services.AddScoped<IPatientService, PatientService>();
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();

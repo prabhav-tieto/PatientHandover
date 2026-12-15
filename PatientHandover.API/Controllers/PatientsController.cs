@@ -1,9 +1,6 @@
-﻿
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Mvc;
 using PatientHandover.Application.DTOs;
-using PatientHandover.Domain.Entities;
-using PatientHandover.Infrastructure.Persistence;
+using PatientHandover.Application.Interfaces;
 
 namespace PatientHandover.API.Controllers
 {
@@ -11,91 +8,36 @@ namespace PatientHandover.API.Controllers
     [Route("api/[controller]")]
     public class PatientsController : ControllerBase
     {
-        private readonly PatientHandoverDbContext _context;
+        private readonly IPatientService _patientService;
 
-        public PatientsController(PatientHandoverDbContext context)
+        public PatientsController(IPatientService patientService)
         {
-            _context = context;
+            _patientService = patientService;
         }
 
-        // Register Patient
         [HttpPost]
         public async Task<IActionResult> CreatePatient(CreatePatientDto dto)
         {
-            var patient = new Patient
-            {
-                NationalHealthcareId = dto.NationalHealthcareId,
-                FullName = dto.FullName,
-                DateOfBirth = dto.DateOfBirth,
-                Gender = dto.Gender,
-                ContactNumber = dto.ContactNumber,
-                Address = dto.Address
-            };
-
-            _context.Patients.Add(patient);
-
-            await _context.SaveChangesAsync();
-
-            var response = new PatientResponseDto
-            {
-                PatientId = patient.PatientId,
-                NationalHealthcareId = patient.NationalHealthcareId,
-                FullName = patient.FullName,
-                DateOfBirth = patient.DateOfBirth,
-                Gender = patient.Gender,
-                ContactNumber = patient.ContactNumber,
-                Address = patient.Address,
-                CreatedAt = patient.CreatedAt
-            };
-
-            return Ok(response);
+            var patient = await _patientService.CreatePatientAsync(dto);
+            return Ok(patient);
         }
 
-        // Get All Patients
         [HttpGet]
         public async Task<IActionResult> GetAllPatients()
         {
-            var patients = await _context.Patients.ToListAsync();
-
-            var response = patients.Select(patient => new PatientResponseDto
-            {
-                PatientId = patient.PatientId,
-                NationalHealthcareId = patient.NationalHealthcareId,
-                FullName = patient.FullName,
-                DateOfBirth = patient.DateOfBirth,
-                Gender = patient.Gender,
-                ContactNumber = patient.ContactNumber,
-                Address = patient.Address,
-                CreatedAt = patient.CreatedAt
-            }).ToList();
-
-            return Ok(response);
+            var patients = await _patientService.GetAllPatientsAsync();
+            return Ok(patients);
         }
 
-        // Get Patient By ID
         [HttpGet("{id}")]
         public async Task<IActionResult> GetPatientById(int id)
         {
-            var patient = await _context.Patients.FindAsync(id);
+            var patient = await _patientService.GetPatientByIdAsync(id);
 
             if (patient == null)
-            {
                 return NotFound("Patient not found.");
-            }
 
-            var response = new PatientResponseDto
-            {
-                PatientId = patient.PatientId,
-                NationalHealthcareId = patient.NationalHealthcareId,
-                FullName = patient.FullName,
-                DateOfBirth = patient.DateOfBirth,
-                Gender = patient.Gender,
-                ContactNumber = patient.ContactNumber,
-                Address = patient.Address,
-                CreatedAt = patient.CreatedAt
-            };
-
-            return Ok(response);
+            return Ok(patient);
         }
     }
 }
