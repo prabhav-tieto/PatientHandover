@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="PatientHandover.API/PatientHandover.API.csproj" />
+  <Project Path="PatientHandover.Application/PatientHandover.Application.csproj" />
+  <Project Path="PatientHandover.Domain/PatientHandover.Domain.csproj" />
+  <Project Path="PatientHandover.Infrastructure/PatientHandover.Infrastructure.csproj" />
+</Solution>

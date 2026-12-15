@@ -1,0 +1,27 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build output
+bin/
+obj/
+
+# Visual Studio Code
+.vscode/
+
+# User-specific files
+*.userosscache
+*.sln.docstates
+
+# Secrets and local configuration
+appsettings.Development.json
+secrets.json
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
